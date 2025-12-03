@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <title>Sign-In</title>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        margin: 0;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      }
+      .container {
+        background: white;
+        padding: 40px;
+        border-radius: 10px;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        text-align: center;
+        max-width: 400px;
+        width: 100%;
+      }
+      h1 {
+        color: #333;
+        margin-bottom: 20px;
+      }
+      form {
+        text-align: left;
+      }
+      label {
+        color: #333;
+        font-weight: bold;
+        display: block;
+        margin-top: 15px;
+        margin-bottom: 5px;
+      }
+      input[type="text"],
+      input[type="password"] {
+        width: 100%;
+        padding: 10px;
+        border: 1px solid #ddd;
+        border-radius: 5px;
+        font-size: 16px;
+        box-sizing: border-box;
+      }
+      input[type="text"]:focus,
+      input[type="password"]:focus {
+        outline: none;
+        border-color: #667eea;
+        box-shadow: 0 0 5px rgba(102, 126, 234, 0.5);
+      }
+      button[type="submit"] {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        border: none;
+        padding: 12px 30px;
+        border-radius: 5px;
+        cursor: pointer;
+        font-size: 16px;
+        margin-top: 25px;
+        width: 100%;
+      }
+      button[type="submit"]:hover {
+        opacity: 0.9;
+        box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+      }
+      .error-message {
+        background: #f8d7da;
+        color: #721c24;
+        padding: 12px;
+        border-radius: 5px;
+        margin-bottom: 20px;
+        border: 1px solid #f5c6cb;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h1>Hero Sign-In</h1>
+      <div id="form"></div>
+    </div>
+
+    <script>
+      const username = decodeURIComponent(
+        (/username=([^=&]+)/.exec(window.location.search) || ['', ''])[1]
+      );
+
+      const params = new URLSearchParams(window.location.search);
+      const loginFailed = params.get('login') === 'failed';
+      const errorMessage = loginFailed ? '<div class="error-message">Login failed. Please check your username and password.</div>' : '';
+
+      document.getElementById('form').innerHTML = errorMessage + `
+        <form method="POST" action="/users" id="loginForm">
+          <label for="username">Username</label>
+          <input type="text" name="username" id="username" value="${username}">
+          <label for="password">Password</label>
+          <input type="password" name="password" id="password">
+          <button type="submit">Sign-In</button>
+        </form>
+      `;
+    </script>
+  </body>
+</html>

@@ -1,0 +1,17 @@
+{
+  "name": "fix-form-exercise",
+  "version": "1.0.0",
+  "description": "Fix Form Exercise",
+  "license": "ISC",
+  "author": "World Vision",
+  "type": "commonjs",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "node index.js"
+  },
+  "dependencies": {
+    "cookie-parser": "^1.4.7",
+    "express": "^4.18.2"
+  }
+}

@@ -1,0 +1,17 @@
+[
+  {
+    "name": "Spiderman",
+    "user": "spiderman",
+    "pass": "peter"
+  },
+  {
+    "name": "Superman",
+    "user": "superman",
+    "pass": "clark"
+  },
+  {
+    "name": "Batman",
+    "user": "batman",
+    "pass": "bruce"
+  }
+]

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>User Dashboard</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        margin: 0;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      }
+      .container {
+        background: white;
+        padding: 40px;
+        border-radius: 10px;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        text-align: center;
+        max-width: 400px;
+      }
+      h1 {
+        color: #333;
+        margin-bottom: 10px;
+      }
+      .status {
+        color: #28a745;
+        font-size: 18px;
+        font-weight: bold;
+        margin: 20px 0;
+      }
+      .user-info {
+        background: #f8f9fa;
+        padding: 20px;
+        border-radius: 5px;
+        margin: 20px 0;
+      }
+      .logout-btn {
+        background: #dc3545;
+        color: white;
+        border: none;
+        padding: 10px 30px;
+        border-radius: 5px;
+        cursor: pointer;
+        font-size: 16px;
+        margin-top: 20px;
+      }
+      .logout-btn:hover {
+        background: #c82333;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h1>Welcome, {{username}}!</h1>
+      <div class="status">✓ Successfully Logged In</div>
+      <div class="user-info">
+        <p><strong>User:</strong> {{username}}</p>
+        <p><strong>Status:</strong> Active</p>
+      </div>
+      <button class="logout-btn" onclick="window.location.href='/'">
+        Logout
+      </button>
+    </div>
+  </body>
+</html>
