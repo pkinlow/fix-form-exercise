@@ -84,11 +84,8 @@
     </div>
 
     <script>
-      const username = decodeURIComponent(
-        (/username=([^=&]+)/.exec(window.location.search) || ['', ''])[1]
-      );
-
       const params = new URLSearchParams(window.location.search);
+      const username = params.get('username') || ''; // Prepopulate username if available
       const loginFailed = params.get('login') === 'failed';
       const errorMessage = loginFailed ? '<div class="error-message">Login failed. Please check your username and password.</div>' : '';
 
